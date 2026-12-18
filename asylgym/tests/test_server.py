@@ -39,3 +39,11 @@ def test_missing_homepage_template_returns_http_500(tmp_path: Path) -> None:
         server.shutdown()
         thread.join()
         server.server_close()
+
+
+def test_index_html_alias_serves_the_homepage(site_url: str) -> None:
+    with urlopen(site_url) as homepage, urlopen(f"{site_url}/index.html") as alias:
+        assert homepage.status == 200
+        assert alias.status == 200
+        assert alias.headers["Content-Type"].startswith("text/html")
+        assert alias.read() == homepage.read()
