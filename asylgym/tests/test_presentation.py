@@ -43,3 +43,28 @@ def test_render_homepage_rejects_missing_placeholder(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="Missing tariff placeholder"):
         render_homepage(template, PriceService(PriceRepository()))
+
+
+def test_render_homepage_formats_prices_and_fills_empty_benefits(tmp_path: Path) -> None:
+    plan = MembershipPlan(
+        key="standard",
+        name="Стандарт",
+        options=(PriceOption(hours="Весь день", amount_tenge=1_234),),
+    )
+    categories = (
+        PriceCategory(key="gym", title="Зал", plans=(plan,)),
+        PriceCategory(
+            key="armwrestling",
+            title="Армрестлинг",
+            plans=(MembershipPlan("basic", "Базовый", (PriceOption("Весь день", 2_000),)),),
+        ),
+    )
+    template = tmp_path / "index.html"
+    template.write_text("{{GYM_PRICE_ROWS}} {{ARMWRESTLING_PRICE_ROWS}}", encoding="utf-8")
+
+    result = render_homepage(template, PriceService(PriceRepository(categories)))
+
+    assert "1 234 ₸" in result
+    assert ">—</div>" in result
+    assert "{{GYM_PRICE_ROWS}}" not in result
+    assert "{{ARMWRESTLING_PRICE_ROWS}}" not in result
