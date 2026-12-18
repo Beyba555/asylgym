@@ -136,3 +136,18 @@ def test_non_integer_price_is_rejected(amount: int | float) -> None:
 def test_unknown_plan_key_is_rejected(price_service: PriceService) -> None:
     with pytest.raises(MembershipPlanNotFoundError, match="Unknown plan"):
         price_service.get_plan("gym", "water-polo")
+
+
+@pytest.mark.parametrize("note, benefits", [(None, ""), ("", None)])
+def test_plan_optional_text_fields_reject_non_text_values(
+    note: str | None,
+    benefits: str | None,
+) -> None:
+    with pytest.raises(TypeError, match="must be text"):
+        MembershipPlan(
+            key="standard",
+            name="Стандарт",
+            options=(PriceOption(hours="Весь день", amount_tenge=1_000),),
+            note=note,  # type: ignore[arg-type]
+            benefits=benefits,  # type: ignore[arg-type]
+        )
