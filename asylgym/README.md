@@ -9,6 +9,7 @@
 ```powershell
 python -m pip install -e ".[dev]"
 python -m playwright install chromium
+pre-commit install
 ```
 
 Запуск отрефакторированной версии V2:
@@ -75,3 +76,7 @@ ruff check v1/app.py
 pylint --persistent=n --score=n v1/app.py
 radon cc -s -a v1/app.py
 ```
+
+## Quality Gate
+
+Установите Git hook командой `pre-commit install`. Перед коммитом он запускает `ruff check`, `ruff format --check`, `mypy` и `pytest`. GitHub Actions выполняет те же проверки для Pull Request и push в `main`.

@@ -1,0 +1,23 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: ruff check asylgym
+        language: system
+        pass_filenames: false
+      - id: ruff-format-check
+        name: Ruff format check
+        entry: ruff format --check asylgym
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy
+        entry: mypy --config-file asylgym/pyproject.toml asylgym/app.py asylgym/asylgym
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: pytest -c asylgym/pyproject.toml
+        language: system
+        pass_filenames: false
