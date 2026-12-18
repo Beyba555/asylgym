@@ -34,21 +34,25 @@ class WebsiteRequestHandler(BaseHTTPRequestHandler):
     ) -> None:
         self._price_service = price_service
         self._project_root = project_root
-        self._routes: dict[str, Callable[[], HttpResponse]] = {
+        self._routes = self._build_routes()
+        super().__init__(*args, **kwargs)
+
+    def _build_routes(self) -> dict[str, Callable[[], HttpResponse]]:
+        """Create the route table separately from request-handler setup."""
+        return {
             "/": self._homepage_response,
             "/index.html": self._homepage_response,
             "/static/style.css": partial(
                 self._static_response,
-                project_root / "static" / "style.css",
+                self._project_root / "static" / "style.css",
                 "text/css",
             ),
             "/static/asylgym-logo.jpeg": partial(
                 self._static_response,
-                project_root / "static" / "asylgym-logo.jpeg",
+                self._project_root / "static" / "asylgym-logo.jpeg",
                 "image/jpeg",
             ),
         }
-        super().__init__(*args, **kwargs)
 
     def do_GET(self) -> None:  # pylint: disable=invalid-name
         """Dispatch the request to a page or an approved static file."""
