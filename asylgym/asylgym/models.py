@@ -3,14 +3,15 @@
 from dataclasses import dataclass
 
 
-def _require_text(value: object, field_name: str) -> None:
+def _require_text(value: object, field_name: str) -> str:
     if not isinstance(value, str):
         raise TypeError(f"{field_name} must be text.")
+    return value
 
 
 def _require_nonempty_text(value: object, field_name: str) -> None:
-    _require_text(value, field_name)
-    if not value.strip():
+    text_value = _require_text(value, field_name)
+    if not text_value.strip():
         raise ValueError(f"{field_name} cannot be empty.")
 
 
