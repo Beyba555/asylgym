@@ -3,9 +3,13 @@
 from dataclasses import dataclass
 
 
-def _require_nonempty_text(value: object, field_name: str) -> None:
+def _require_text(value: object, field_name: str) -> None:
     if not isinstance(value, str):
         raise TypeError(f"{field_name} must be text.")
+
+
+def _require_nonempty_text(value: object, field_name: str) -> None:
+    _require_text(value, field_name)
     if not value.strip():
         raise ValueError(f"{field_name} cannot be empty.")
 
@@ -52,6 +56,8 @@ class MembershipPlan:
     def __post_init__(self) -> None:
         _require_nonempty_text(self.key, "Plan key")
         _require_nonempty_text(self.name, "Plan name")
+        _require_text(self.note, "Plan note")
+        _require_text(self.benefits, "Plan benefits")
         _require_nonempty_tuple(self.options, "A plan must have at least one price option.")
         _require_instances(self.options, PriceOption, "Plan options must be PriceOption instances.")
 
