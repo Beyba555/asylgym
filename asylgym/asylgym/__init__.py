@@ -1,0 +1,1 @@
+"""ASYL GYM tariff website."""

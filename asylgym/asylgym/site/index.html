@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ASЛ GYM — тренажёрный зал и армрестлинг в Алматы. Тарифы, адрес и условия посещения.">
+    <title>ASYL GYM — сила. здоровье. результат.</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="#home" aria-label="ASYL GYM — на главную">
+                <img src="/static/asylgym-logo.jpeg" alt="Логотип ASYL GYM">
+                <span>ASYL <strong>GYM</strong></span>
+            </a>
+            <nav class="navigation" aria-label="Основная навигация">
+                <a href="#gym">Тренажёрный зал</a>
+                <a href="#armwrestling">Армрестлинг</a>
+                <a href="#visit">О клубе</a>
+            </nav>
+            <a class="header-button" href="#prices">Выбрать абонемент</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <p class="eyebrow"><span></span> ТВОЯ ЛУЧШАЯ ВЕРСИЯ</p>
+                <h1>СИЛА.<br><span>ЗДОРОВЬЕ.</span><br>РЕЗУЛЬТАТ.</h1>
+                <p class="hero-copy">Тренируйся в своём ритме. Выбирай свой формат и приходи к результату.</p>
+                <div class="hero-actions">
+                    <a class="button button-gold" href="#prices">Смотреть тарифы <span aria-hidden="true">↗</span></a>
+                    <a class="button button-outline" href="#visit">Как нас найти</a>
+                </div>
+                <div class="hero-details">
+                    <span><strong>2</strong> направления</span>
+                    <span><strong>7:00–22:30</strong> часы тренировок</span>
+                    <span><strong>Алматы</strong> ул. Туркебаева, 92</span>
+                </div>
+            </div>
+            <div class="hero-stamp" aria-hidden="true">TRAIN<br>HARD<br><span>ASyl GYM</span></div>
+        </section>
+
+        <section class="prices section" id="prices">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><span></span> НАЙДИ СВОЙ ФОРМАТ</p>
+                        <h2>ПРАЙС <span>КЛУБА</span></h2>
+                    </div>
+                    <p class="section-note">Прозрачные условия.<br>Тренировки с характером.</p>
+                </div>
+
+                <section class="price-panel" id="gym">
+                    <div class="panel-heading">
+                        <div class="panel-icon" aria-hidden="true">✦</div>
+                        <div>
+                            <p class="panel-kicker">СИЛА И ВЫНОСЛИВОСТЬ</p>
+                            <h3>ТРЕНАЖЁРНЫЙ ЗАЛ</h3>
+                        </div>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-row price-labels" aria-hidden="true">
+                            <span>АБОНЕМЕНТ</span><span>ВРЕМЯ</span><span>СТОИМОСТЬ</span><span>БОНУСЫ</span>
+                        </div>
+                        {{GYM_PRICE_ROWS}}
+                    </div>
+                </section>
+
+                <section class="price-panel arm-panel" id="armwrestling">
+                    <div class="panel-heading">
+                        <div class="panel-icon arm-icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <p class="panel-kicker">ТЕХНИКА. ХВАТ. ХАРАКТЕР.</p>
+                            <h3>АРМРЕСТЛИНГ</h3>
+                        </div>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-row price-labels" aria-hidden="true">
+                            <span>АБОНЕМЕНТ</span><span>ВРЕМЯ</span><span>СТОИМОСТЬ</span><span>ПОДРОБНОСТИ</span>
+                        </div>
+                        {{ARMWRESTLING_PRICE_ROWS}}
+                    </div>
+                </section>
+                <p class="price-footnote">* Абонемент и возврат не подлежат. Воскресенье — выходной. Условия тарифов указаны по прайсу клуба.</p>
+            </div>
+        </section>
+
+        <section class="club section" id="visit">
+            <div class="container club-content">
+                <div>
+                    <p class="eyebrow"><span></span> НАЧНИ СЕГОДНЯ</p>
+                    <h2>ТВОЯ ТРЕНИРОВКА<br><span>ЖДЁТ ТЕБЯ.</span></h2>
+                    <p class="club-copy">Выбирай абонемент, собирайся и приходи в ASYL GYM. Принимаем Kaspi Red и Kaspi рассрочку.</p>
+                    <a class="button button-gold" href="https://www.google.com/maps/search/?api=1&query=Туркебаева+92+Алматы" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="visit-card">
+                    <p class="panel-kicker">МЫ ЖДЁМ ТЕБЯ</p>
+                    <div class="visit-detail"><span class="visit-icon">⌖</span><div><small>АДРЕС</small><strong>Алматы, ул. Туркебаева, 92</strong></div></div>
+                    <div class="visit-detail"><span class="visit-icon">◷</span><div><small>ЧАСЫ РАБОТЫ</small><strong>07:00–22:30</strong><em>Воскресенье — выходной</em></div></div>
+                    <div class="visit-detail"><span class="visit-icon">₸</span><div><small>ОПЛАТА</small><strong>Kaspi Red и рассрочка</strong></div></div>
+                    <a class="social-link" href="https://www.instagram.com/asylgym.kz/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="brand footer-brand" href="#home">
+                <img src="/static/asylgym-logo.jpeg" alt="">
+                <span>ASYL <strong>GYM</strong></span>
+            </a>
+            <p>СИЛА · ЗДОРОВЬЕ · РЕЗУЛЬТАТ</p>
+            <span>© ASYL GYM</span>
+        </div>
+    </footer>
+</body>
+</html>
