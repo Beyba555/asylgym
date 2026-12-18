@@ -131,3 +131,8 @@ def test_repository_and_service_normalize_custom_keys() -> None:
 def test_non_integer_price_is_rejected(amount: int | float) -> None:
     with pytest.raises(TypeError, match="integer"):
         PriceOption(hours="Весь день", amount_tenge=amount)  # type: ignore[arg-type]
+
+
+def test_unknown_plan_key_is_rejected(price_service: PriceService) -> None:
+    with pytest.raises(MembershipPlanNotFoundError, match="Unknown plan"):
+        price_service.get_plan("gym", "water-polo")
